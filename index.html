@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suzuki Tarlac — Adrian Ortega</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--blue:#1A5FD4;--blue-dark:#0D3E8F;--blue-light:#E8F0FE;--red:#E8192C;--dark:#0A0E1A;--gray:#F4F6FB;--text:#1A1F2E;--muted:#6B7280;}
+body{font-family:'Barlow',sans-serif;background:var(--gray);color:var(--text);}
+.hero{background:linear-gradient(160deg,#0A0E1A 0%,#1A2540 60%,#1A5FD4 100%);position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;position:relative;z-index:10;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-logo{width:38px;height:38px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:#fff;}
+.nav-name{font-size:14px;font-weight:700;color:#fff;line-height:1.2;}
+.nav-sub{font-size:11px;color:rgba(255,255,255,0.5);}
+.nav-cta{background:var(--red);color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;text-decoration:none;display:inline-block;}
+.hero-content{padding:30px 20px 20px;text-align:center;position:relative;z-index:5;}
+.hero-tag{display:inline-block;background:rgba(26,95,212,0.3);border:1px solid rgba(26,95,212,0.5);color:#7EB3FF;border-radius:20px;font-size:12px;font-weight:600;padding:5px 14px;margin-bottom:16px;letter-spacing:0.05em;text-transform:uppercase;}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:50px;font-weight:800;color:#fff;line-height:0.95;letter-spacing:-1px;margin-bottom:10px;}
+.hero-title .blue{color:#5B9BFF;}.hero-title .red{color:var(--red);font-size:36px;}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.65);margin-bottom:24px;line-height:1.5;}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.btn-p{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:13px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;text-decoration:none;}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.35);border-radius:10px;padding:13px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;text-decoration:none;}
+.hero-stats{display:flex;border-top:1px solid rgba(255,255,255,0.1);}
+.stat{flex:1;text-align:center;padding:16px 8px;border-right:1px solid rgba(255,255,255,0.1);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px;}
+.section{padding:36px 16px;}
+.sec-hdr{text-align:center;margin-bottom:22px;}
+.sec-tag{display:inline-block;background:var(--blue-light);color:var(--blue);border-radius:20px;font-size:11px;font-weight:700;padding:4px 12px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.06em;}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--text);line-height:1.1;}
+.sec-title span{color:var(--blue);}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:6px;}
+.filter-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none;}
+.filter-tabs::-webkit-scrollbar{display:none;}
+.ftab{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid #D1D9E8;background:#fff;color:var(--muted);white-space:nowrap;font-family:'Barlow',sans-serif;}
+.ftab.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.cars-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.car-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(26,95,212,0.08);border:1px solid #E8EDF5;cursor:pointer;transition:transform 0.15s;}
+.car-card:active{transform:scale(0.97);}
+.car-card.hidden{display:none;}
+.car-img-wrap{position:relative;background:linear-gradient(135deg,#EEF3FF,#E4ECF9);height:130px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px;}
+.car-img{max-width:100%;max-height:115px;object-fit:contain;}
+.car-no-img{font-size:40px;text-align:center;}
+.car-badge{position:absolute;top:8px;left:8px;color:#fff;border-radius:5px;font-size:10px;font-weight:700;padding:3px 7px;text-transform:uppercase;}
+.b-red{background:var(--red);}.b-blue{background:var(--blue);}.b-green{background:#059669;}.b-purple{background:#7C3AED;}
+.car-info{padding:11px 12px;}
+.car-model{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;color:var(--text);}
+.car-type{font-size:10px;color:var(--muted);font-weight:600;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;}
+.car-price{font-size:15px;font-weight:800;color:var(--blue);margin-bottom:7px;}
+.car-features{margin-bottom:10px;}
+.car-feat{font-size:11px;color:var(--muted);padding:2px 0;display:flex;align-items:flex-start;gap:5px;line-height:1.3;}
+.car-feat::before{content:'✓';color:var(--blue);font-weight:800;font-size:10px;flex-shrink:0;margin-top:1px;}
+.car-inquire{width:100%;padding:9px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;text-align:center;display:block;text-decoration:none;}
+.why-wrap{background:#fff;padding:36px 16px;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.why-card{background:var(--gray);border-radius:14px;padding:14px;border:1px solid #E8EDF5;}
+.why-icon{font-size:22px;margin-bottom:6px;}
+.why-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.why-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+.agent-section{background:linear-gradient(135deg,#0A0E1A,#1A2540);padding:40px 20px;}
+.agent-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:24px 20px;text-align:center;max-width:380px;margin:0 auto;}
+.agent-avatar{width:70px;height:70px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:#fff;margin:0 auto 12px;border:3px solid rgba(26,95,212,0.4);}
+.agent-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+.agent-title{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;}
+.agent-contacts{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.agent-contact{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.06);border-radius:10px;padding:10px 14px;text-align:left;}
+.ci{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.ci.ph{background:rgba(5,150,105,0.2);}.ci.fb{background:rgba(26,95,212,0.2);}
+.c-lbl{font-size:10px;color:rgba(255,255,255,0.4);font-weight:500;}
+.c-val{font-size:13px;color:#fff;font-weight:600;}
+.a-row{display:flex;gap:10px;}
+.a-btn{flex:1;padding:12px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;text-decoration:none;text-align:center;border:none;display:block;}
+.a-btn.call{background:#059669;color:#fff;}.a-btn.fb{background:var(--blue);color:#fff;}
+.footer{background:var(--dark);padding:24px 20px;text-align:center;}
+.footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;}
+.footer-sub{font-size:12px;color:rgba(255,255,255,0.35);}
+.footer-div{border:none;border-top:1px solid rgba(255,255,255,0.08);margin:14px 0;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.2);}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:22px 22px 0 0;padding:22px 20px 34px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:su 0.25s ease;}
+@keyframes su{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.m-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.m-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--text);}
+.m-close{width:32px;height:32px;background:var(--gray);border:none;border-radius:50%;font-size:16px;cursor:pointer;}
+.m-img-wrap{background:linear-gradient(135deg,#EEF3FF,#E4ECF9);border-radius:14px;height:170px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden;padding:12px;}
+.m-img{max-width:100%;max-height:150px;object-fit:contain;}
+.m-price{font-size:24px;font-weight:800;color:var(--blue);margin-bottom:3px;}
+.m-type{font-size:12px;color:var(--muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.05em;font-weight:600;}
+.m-ft-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.m-ft-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--gray);font-size:13px;color:var(--text);line-height:1.4;}
+.m-ft-item::before{content:'✓';color:var(--blue);font-weight:800;font-size:12px;flex-shrink:0;margin-top:1px;}
+.m-ft-item:last-child{border-bottom:none;}
+.m-btns{display:flex;gap:10px;margin-top:18px;}
+.m-btn{flex:1;padding:13px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;text-decoration:none;text-align:center;border:none;display:block;}
+.m-btn.call{background:#059669;color:#fff;}.m-btn.fb{background:var(--blue);color:#fff;}
+@media(min-width:480px){.cars-grid{grid-template-columns:repeat(3,1fr);}.why-grid{grid-template-columns:repeat(4,1fr);}}
+/* PROMO BANNER */
+.promo-banner{background:linear-gradient(135deg,#E8192C,#9B0E1A);padding:16px 20px;text-align:center;position:relative;overflow:hidden;}
+.promo-banner.hidden{display:none;}
+.promo-bg{position:absolute;inset:0;background-image:radial-gradient(circle at 80% 50%,rgba(255,255,255,0.08),transparent 60%);pointer-events:none;}
+.promo-close{position:absolute;top:10px;right:14px;background:rgba(255,255,255,0.2);border:none;color:#fff;width:26px;height:26px;border-radius:50%;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.promo-tag{display:inline-block;background:rgba(255,255,255,0.2);color:#fff;border-radius:20px;font-size:10px;font-weight:700;padding:3px 10px;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;}
+.promo-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;line-height:1.1;}
+.promo-desc{font-size:12px;color:rgba(255,255,255,0.85);margin-bottom:10px;line-height:1.5;}
+.promo-cta{display:inline-block;background:#fff;color:#E8192C;border-radius:20px;font-size:13px;font-weight:800;padding:8px 20px;text-decoration:none;font-family:'Barlow',sans-serif;}
+
+/* TESTIMONIALS */
+.testi-section{background:#fff;padding:36px 16px;}
+.testi-grid{display:flex;flex-direction:column;gap:12px;}
+.testi-card{background:var(--gray);border-radius:14px;padding:16px;border:1px solid #E8EDF5;}
+.testi-stars{color:#F59E0B;font-size:14px;margin-bottom:8px;letter-spacing:2px;}
+.testi-text{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:12px;font-style:italic;}
+.testi-text::before{content:'"';font-size:20px;color:var(--blue);font-style:normal;line-height:0;vertical-align:-6px;margin-right:2px;}
+.testi-text::after{content:'"';font-size:20px;color:var(--blue);font-style:normal;line-height:0;vertical-align:-6px;margin-left:2px;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;}
+.testi-name{font-size:13px;font-weight:700;color:var(--text);}
+.testi-car{font-size:11px;color:var(--muted);}
+.testi-location{font-size:11px;color:var(--blue);margin-top:1px;}
+
+/* FLOATING BUTTONS */
+.float-btns{position:fixed;bottom:20px;right:16px;display:flex;flex-direction:column;gap:10px;z-index:999;}
+.float-btn{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.25);border:none;cursor:pointer;transition:transform 0.15s;}
+.float-btn:active{transform:scale(0.92);}
+.float-call{background:#059669;}
+.float-msg{background:#1877F2;}
+.float-label{position:absolute;right:60px;background:rgba(0,0,0,0.75);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none;}
+.float-btn:hover .float-label{opacity:1;}
+
+</style>
+</head>
+<body>
+
+<!-- PROMO BANNER - EDITABLE -->
+<div class="promo-banner" id="promo-banner">
+  <div class="promo-bg"></div>
+  <button class="promo-close" onclick="document.getElementById('promo-banner').classList.add('hidden')">✕</button>
+  <div class="promo-tag">🔥 Limited Offer</div>
+  <div class="promo-title" id="promo-title">FREE Tint + Seat Cover!</div>
+  <div class="promo-desc" id="promo-desc">Sa bawat brand new Suzuki na mabibili ngayong buwan — libre ang tint at seat cover! Limited slots only.</div>
+  <a href="tel:09929286893" class="promo-cta">Mag-inquire Ngayon →</a>
+</div>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">S</div>
+      <div><div class="nav-name">Suzuki Tarlac</div><div class="nav-sub">by Adrian Ortega</div></div>
+    </div>
+    <a href="tel:09929286893" class="nav-cta">📞 Tawagan</a>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-tag">Official Suzuki Dealer · Tarlac</div>
+    <div class="hero-title">Your Dream<br><span class="blue">Suzuki</span><br><span class="red">Starts Here</span></div>
+    <p class="hero-sub">Makakuha ng pinakamababang presyo sa Suzuki Tarlac. Kumpleto ang lineup — may para sa lahat ng budget!</p>
+    <div class="hero-btns">
+      <a href="#models" class="btn-p">🚗 Tingnan ang Models</a>
+      <a href="#contact" class="btn-o">💬 Makipag-ugnayan</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-lbl">Models</div></div>
+    <div class="stat"><div class="stat-num">Low</div><div class="stat-lbl">Down Payment</div></div>
+    <div class="stat"><div class="stat-num">Fast</div><div class="stat-lbl">Processing</div></div>
+  </div>
+</div>
+
+<div class="section" id="models">
+  <div class="sec-hdr">
+    <div class="sec-tag">Complete Lineup</div>
+    <div class="sec-title">Suzuki <span>Models</span></div>
+    <div class="sec-sub">I-tap ang kotse para makita ang detalye at features</div>
+  </div>
+  <div class="filter-tabs">
+    <div class="ftab active" onclick="filter('all',this)">Lahat</div>
+    <div class="ftab" onclick="filter('hatch',this)">Hatchback</div>
+    <div class="ftab" onclick="filter('suv',this)">SUV</div>
+    <div class="ftab" onclick="filter('mpv',this)">MPV</div>
+    <div class="ftab" onclick="filter('van',this)">Van / Utility</div>
+  </div>
+  <div class="cars-grid" id="grid">
+
+    <div class="car-card" data-cat="hatch" onclick="open_('spresso')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/SP/images/S-Presso_1705999007613.webp" alt="S-Presso" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-blue">Trendy</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">S-Presso</div><div class="car-type">Mini SUV-style</div>
+        <div class="car-price">₱548,000</div>
+        <div class="car-features"><div class="car-feat">SUV-Inspired Design</div><div class="car-feat">Apple CarPlay / Android Auto</div><div class="car-feat">High Ground Clearance</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="hatch" onclick="open_('swift')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/SW/images/Swift_1705999135398.webp" alt="Swift" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-green">Popular</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Swift</div><div class="car-type">Sporty Hatchback</div>
+        <div class="car-price">₱748,000</div>
+        <div class="car-features"><div class="car-feat">Sporty Styling</div><div class="car-feat">Turbocharged Engine</div><div class="car-feat">Advanced Safety Features</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="hatch" onclick="open_('celerio')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/CE/images/Celerio_1705999050477.webp" alt="Celerio" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Celerio</div><div class="car-type">Hatchback</div>
+        <div class="car-price">₱598,000</div>
+        <div class="car-features"><div class="car-feat">AGS Auto Available</div><div class="car-feat">6.2-inch Touchscreen</div><div class="car-feat">Best Fuel Economy</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="hatch" onclick="open_('dzire')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/DH/images/product-dzire-hybrid_1758670508474.png" alt="Dzire" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-blue">New</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Dzire Hybrid</div><div class="car-type">Sedan</div>
+        <div class="car-price">₱868,000</div>
+        <div class="car-features"><div class="car-feat">Smart Hybrid Tech</div><div class="car-feat">Sleek Sedan Design</div><div class="car-feat">Exceptional Fuel Economy</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="suv" onclick="open_('fronx')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/FR/images/Fronx-home_1757302770366.jpg" alt="Fronx" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-blue">New</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Fronx</div><div class="car-type">Compact SUV</div>
+        <div class="car-price">₱898,000</div>
+        <div class="car-features"><div class="car-feat">Turbo Engine</div><div class="car-feat">Panoramic Sunroof</div><div class="car-feat">360° Camera</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="suv" onclick="open_('xl7')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/XL/images/xl7blackedition_1757911794244.jpg" alt="XL7" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-green">Top Pick</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">XL7 Hybrid</div><div class="car-type">7-Seater SUV</div>
+        <div class="car-price">₱1,118,000</div>
+        <div class="car-features"><div class="car-feat">Smart Hybrid Technology</div><div class="car-feat">Panoramic Sunroof</div><div class="car-feat">9-inch Touchscreen</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="suv" onclick="open_('jimny')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/JI/images/Jimny-SS_1771311386369.png" alt="Jimny" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-purple">Icon</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Jimny</div><div class="car-type">Off-Road 4WD</div>
+        <div class="car-price">₱1,298,000</div>
+        <div class="car-features"><div class="car-feat">Legendary Off-Road</div><div class="car-feat">4WD with Low Range</div><div class="car-feat">Iconic Boxy Design</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="mpv" onclick="open_('ertiga')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/ER/images/Ertiga-Hybrid-2_1715922150797.png" alt="Ertiga" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+        <div class="car-badge b-red">Best Seller</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Ertiga Hybrid</div><div class="car-type">MPV · 7-Seater</div>
+        <div class="car-price">₱948,000</div>
+        <div class="car-features"><div class="car-feat">7-Seater Comfort</div><div class="car-feat">Smart Hybrid Engine</div><div class="car-feat">Perfect for Family</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="van" onclick="open_('apv')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/AP/images/APV_1705999025677.webp" alt="APV" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">APV</div><div class="car-type">Van · 8-Seater</div>
+        <div class="car-price">₱798,000</div>
+        <div class="car-features"><div class="car-feat">8-Seater Capacity</div><div class="car-feat">High Roof Design</div><div class="car-feat">Ideal for Business</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="van" onclick="open_('carry')">
+      <div class="car-img-wrap">
+        <img class="car-img" src="https://d1shbjc4qnoh7j.cloudfront.net/models/CA/images/Carry_1705999064440.webp" alt="Carry" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><div class="car-no-img" style="display:none">🚗</div>
+      </div>
+      <div class="car-info">
+        <div class="car-model">Carry</div><div class="car-type">Utility Van / FB</div>
+        <div class="car-price">₱748,000</div>
+        <div class="car-features"><div class="car-feat">FB-Body Ready</div><div class="car-feat">Huge Cargo Space</div><div class="car-feat">Business Use Ideal</div></div>
+        <div class="car-inquire">Mag-inquire →</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="why-wrap">
+  <div class="sec-hdr"><div class="sec-tag">Bakit Kami</div><div class="sec-title">Bakit <span>Piliin</span> si Adrian?</div></div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Processing</div><div class="why-desc">Mabilis ang approval at releasing ng unit</div></div>
+    <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Best Price</div><div class="why-desc">Pinakamababang presyo at exclusive promos</div></div>
+    <div class="why-card"><div class="why-icon">🤝</div><div class="why-title">Honest Service</div><div class="why-desc">Walang hidden charges, transparent lahat</div></div>
+    <div class="why-card"><div class="why-icon">📱</div><div class="why-title">Always Available</div><div class="why-desc">Ready to assist 7 days a week</div></div>
+  </div>
+</div>
+
+<!-- COMPARISON SECTION -->
+<div style="background:var(--gray);padding:36px 16px;">
+  <div class="sec-hdr">
+    <div class="sec-tag" style="background:#FEE8E8;color:#A32D2D;">Suzuki vs X Brand</div>
+    <div class="sec-title">Bakit <span>Suzuki</span> ang Mas Magaling?</div>
+    <div class="sec-sub">Tingnan ang pagkakaiba — ikaw ang humusga</div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div style="background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E8EDF5;box-shadow:0 2px 16px rgba(26,95,212,0.08);margin-bottom:20px;">
+    <!-- Header -->
+    <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;background:var(--blue);">
+      <div style="padding:12px 14px;font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.05em;">Kategorya</div>
+      <div style="padding:12px 10px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#fff;border-left:1px solid rgba(255,255,255,0.15);">🏆 Suzuki</div>
+      <div style="padding:12px 10px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:rgba(255,255,255,0.5);border-left:1px solid rgba(255,255,255,0.15);">X Brand</div>
+    </div>
+    <!-- Rows -->
+    <div id="comp-rows"></div>
+  </div>
+
+  <!-- ADVANTAGE CARDS -->
+  <div class="sec-hdr" style="margin-top:28px;margin-bottom:16px;">
+    <div class="sec-title" style="font-size:24px;">Top <span>Advantages</span> ng Suzuki</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px;" id="adv-cards"></div>
+</div>
+
+<!-- TESTIMONIALS SECTION -->
+<div class="testi-section">
+  <div class="sec-hdr">
+    <div class="sec-tag">Reviews</div>
+    <div class="sec-title">Sabi ng mga <span>Clients</span></div>
+    <div class="sec-sub">Tunay na feedback mula sa aming mga customers</div>
+  </div>
+  <div class="testi-grid" id="testi-grid"></div>
+</div>
+
+<div class="agent-section" id="contact">
+  <div class="sec-hdr" style="margin-bottom:22px;">
+    <div class="sec-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);">Your Sales Agent</div>
+    <div class="sec-title" style="color:#fff;">Talk to <span>Adrian</span></div>
+    <div class="sec-sub" style="color:rgba(255,255,255,0.5);">Handa kaming tumulong anumang oras</div>
+  </div>
+  <div class="agent-card">
+    <div class="agent-avatar">AO</div>
+    <div class="agent-name">Adrian Ortega</div>
+    <div class="agent-title">Sales Consultant · Suzuki Tarlac</div>
+    <div class="agent-contacts">
+      <div class="agent-contact"><div class="ci ph">📞</div><div><div class="c-lbl">Phone / Viber</div><div class="c-val">0992 928 6893</div></div></div>
+      <div class="agent-contact"><div class="ci fb">📘</div><div><div class="c-lbl">Facebook Page</div><div class="c-val">Suzuki Tarlac by Adrian</div></div></div>
+    </div>
+    <div class="a-row">
+      <a href="tel:09929286893" class="a-btn call">📞 Tawagan</a>
+      <a href="https://www.facebook.com/search/top?q=Suzuki+Tarlac+by+Adrian" target="_blank" class="a-btn fb">📘 Facebook</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Suzuki Tarlac</div>
+  <div class="footer-sub">by Adrian Ortega · Sales Consultant</div>
+  <div class="footer-div"></div>
+  <div class="footer-copy">© 2026 · Suzuki Tarlac by Adrian Ortega · All prices are SRP and subject to change.</div>
+</div>
+
+<div class="modal-overlay" id="mo" onclick="cm(event)">
+  <div class="modal">
+    <div class="m-hdr"><div class="m-title" id="mt">—</div><button class="m-close" onclick="cmd()">✕</button></div>
+    <div class="m-img-wrap"><img class="m-img" id="mi" src="" alt="" onerror="this.style.display='none'"/></div>
+    <div class="m-price" id="mp">—</div>
+    <div class="m-type" id="mtp">—</div>
+    <div class="m-ft-title">Top Features</div>
+    <div id="mf"></div>
+    <div class="m-btns">
+      <a href="tel:09929286893" class="m-btn call">📞 Tawagan si Adrian</a>
+      <a href="https://www.facebook.com/search/top?q=Suzuki+Tarlac+by+Adrian" target="_blank" class="m-btn fb">📘 Message sa FB</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const D={
+  spresso:{n:'S-Presso',t:'Mini SUV-style Hatchback',p:'₱548,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/SP/images/S-Presso_1705999007613.webp',f:['1.0L K10B Engine — 67hp','SUV-Inspired Tall Stance Design','Apple CarPlay & Android Auto','High Ground Clearance 180mm','AGS Auto Transmission Available','Dual Airbags Standard']},
+  swift:{n:'Swift',t:'Sporty Hatchback',p:'₱748,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/SW/images/Swift_1705999135398.webp',f:['1.2L Dual Jet Engine','Sporty & Aggressive Styling','Dual Front Airbags','Hill Hold Control','Rear Camera','15-inch Alloy Wheels']},
+  celerio:{n:'Celerio',t:'Subcompact Hatchback',p:'₱598,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/CE/images/Celerio_1705999050477.webp',f:['1.0L K10C Engine — 66hp','AGS Auto Transmission Available','6.2-inch Touchscreen (Sony)','Best-in-Class Fuel Economy','Dual Front Airbags','60:40 Split Folding Rear Seats']},
+  dzire:{n:'Dzire Hybrid',t:'Compact Sedan',p:'₱868,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/DH/images/product-dzire-hybrid_1758670508474.png',f:['Smart Hybrid Technology','Sleek & Elegant Sedan Design','Exceptional Fuel Economy','AGS Transmission Available','Spacious Cabin & Rear Legroom','Modern Safety Features']},
+  fronx:{n:'Fronx',t:'Compact Crossover SUV',p:'₱898,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/FR/images/Fronx-home_1757302770366.jpg',f:['1.0L Boosterjet Turbo Engine','Panoramic Sunroof','360-Degree Camera System','6 Airbags Safety System','Wireless Apple CarPlay / Android Auto','LED Headlamps & LED DRL']},
+  xl7:{n:'XL7 Hybrid',t:'7-Seater Hybrid SUV',p:'₱1,118,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/XL/images/xl7blackedition_1757911794244.jpg',f:['1.5L Smart Hybrid Technology','7-Seater Premium Comfort','Panoramic Sunroof','9-inch HD Touchscreen','AllGrip 4WD Available','6 Airbags Safety System']},
+  jimny:{n:'Jimny',t:'Compact Off-Road 4WD',p:'₱1,298,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/JI/images/Jimny-SS_1771311386369.png',f:['1.5L K15B Engine','4WD with Low Range Transfer Case','Ladder Frame Construction','3-Link Rigid Axle Suspension','Legendary Off-Road Capability','Iconic Retro Boxy Design']},
+  ertiga:{n:'Ertiga Hybrid',t:'MPV · 7-Seater',p:'₱948,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/ER/images/Ertiga-Hybrid-2_1715922150797.png',f:['1.5L Smart Hybrid Engine','7-Seater Family MPV','Automatic Transmission Available','2nd Row Captain Seats Option','Rear AC Vents','Dual Front Airbags']},
+  apv:{n:'APV',t:'Van · 8-Seater',p:'₱798,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/AP/images/APV_1705999025677.webp',f:['8-Seater High Roof Van','1.6L Engine','Ideal for Business & Transport','Large Cargo Space','Durable & Low Maintenance','Available in Cargo & Passenger Config']},
+  carry:{n:'Carry',t:'Utility Van / FB Body',p:'₱748,000',i:'https://d1shbjc4qnoh7j.cloudfront.net/models/CA/images/Carry_1705999064440.webp',f:['FB-Body Configuration','1.5L Engine','Perfect for Negosyo','Huge Cargo Capacity','Fuel Efficient for Load','Low Maintenance Cost']},
+};
+
+// TESTIMONIALS DATA - EDITABLE
+const TESTIMONIALS = [
+  {name:'Maria Santos',initials:'MS',car:'Suzuki Ertiga Hybrid',location:'Tarlac City',stars:5,text:'Hindi ko inakala na kaya ko pala! Si Adrian ay sobrang helpful at transparent. Walang hidden charges, lahat ay maliwanag na inexplain. Proud na proud ako sa aking bagong Ertiga!'},
+  {name:'Jose Reyes',initials:'JR',car:'Suzuki Fronx',location:'Camiling, Tarlac',stars:5,text:'Nagtataka ako dati kung bakit Suzuki — pero pagkatapos ng explanation ni Adrian, natanggap ko na agad. Ang Fronx ko ay sulit na sulit! Fuel efficient pa at ang ganda ng design.'},
+  {name:'Ana Cruz',initials:'AC',car:'Suzuki XL7 Hybrid',location:'Paniqui, Tarlac',stars:5,text:'Fast processing! Dalawang linggo lang, may kotse na ako. Si Adrian ay always available sa tanong at very patient. Highly recommended sa mga naghahanap ng honest na sales agent!'},
+  {name:'Roberto Dela Cruz',initials:'RD',car:'Suzuki Jimny',location:'Victoria, Tarlac',stars:5,text:'Pangarap ko talaga ang Jimny at natupad na! Salamat kay Adrian sa pagtulong sa financing. Napakabilis ng approval at ang serbisyo ay world class. Hindi ako nagkamali sa pagpili!'},
+  {name:'Linda Bautista',initials:'LB',car:'Suzuki APV',location:'La Paz, Tarlac',stars:5,text:'Para sa aming negosyo, ang APV ay perfect! Si Adrian ay nagbigay ng tamang advice at hindi pinilit. Ngayon ang aming delivery business ay mas malaki na — salamat sa tiwala!'},
+  {name:'Mark Villanueva',initials:'MV',car:'Suzuki Swift',location:'Tarlac City',stars:5,text:'Bata pa ako at first time kong bumili ng sariling kotse. Sobrang helpful si Adrian — inexplain lahat ng proceso at requirements. Ngayon may sarili na akong Swift. Best decision ever!'},
+];
+
+const tg = document.getElementById('testi-grid');
+TESTIMONIALS.forEach(t => {
+  const stars = '★'.repeat(t.stars) + '☆'.repeat(5 - t.stars);
+  tg.innerHTML += `<div class="testi-card">
+    <div class="testi-stars">${stars}</div>
+    <div class="testi-text">${t.text}</div>
+    <div class="testi-author">
+      <div class="testi-avatar">${t.initials}</div>
+      <div>
+        <div class="testi-name">${t.name}</div>
+        <div class="testi-car">🚗 ${t.car}</div>
+        <div class="testi-location">📍 ${t.location}</div>
+      </div>
+    </div>
+  </div>`;
+});
+
+function filter(c,el){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  document.querySelectorAll('.car-card').forEach(x=>x.classList.toggle('hidden',c!=='all'&&x.dataset.cat!==c));
+}
+function open_(id){
+  const d=D[id];if(!d)return;
+  document.getElementById('mt').textContent=d.n;
+  document.getElementById('mi').src=d.i;
+  document.getElementById('mp').textContent=d.p+' SRP';
+  document.getElementById('mtp').textContent=d.t;
+  document.getElementById('mf').innerHTML=d.f.map(x=>`<div class="m-ft-item">${x}</div>`).join('');
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function cm(e){if(e.target===document.getElementById('mo'))cmd();}
+function cmd(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+// COMPARISON TABLE DATA
+const COMP=[
+  {cat:'Fuel Economy',suzuki:'✅ Best-in-class — Hybrid & Dual Jet engines',xbrand:'❌ Higher fuel consumption'},
+  {cat:'Resale Value',suzuki:'✅ High resale value — trusted brand globally',xbrand:'⚠️ Lower resale value'},
+  {cat:'Maintenance Cost',suzuki:'✅ Low cost — parts available nationwide',xbrand:'❌ Expensive parts & service'},
+  {cat:'Hybrid Technology',suzuki:'✅ Available — Smart Hybrid on key models',xbrand:'❌ Wala o limited lang'},
+  {cat:'Safety Features',suzuki:'✅ Up to 6 airbags — standard on most models',xbrand:'⚠️ Basic safety lang sa entry level'},
+  {cat:'Ground Clearance',suzuki:'✅ High clearance — ideal sa Pilipinas roads',xbrand:'⚠️ Mababa — prone sa baha'},
+  {cat:'Warranty',suzuki:'✅ 3 years / 100,000 km warranty',xbrand:'⚠️ Shorter warranty coverage'},
+  {cat:'After-Sales Service',suzuki:'✅ Maraming dealer nationwide',xbrand:'⚠️ Limited service centers'},
+  {cat:'Parts Availability',suzuki:'✅ Madaling makuha — mura pa',xbrand:'❌ Mahirap humanap ng parts'},
+  {cat:'Interior Quality',suzuki:'✅ Premium feel — subok na sa durability',xbrand:'⚠️ Medyo magaspang ang quality'},
+];
+const rows=document.getElementById('comp-rows');
+COMP.forEach((r,i)=>{
+  const bg=i%2===0?'#fff':'#F8FAFF';
+  rows.innerHTML+=`<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;border-top:1px solid #F0F4F8;background:${bg};">
+    <div style="padding:11px 14px;font-size:12px;font-weight:700;color:var(--text);">${r.cat}</div>
+    <div style="padding:11px 10px;font-size:11px;color:#1a7a3c;font-weight:500;border-left:1px solid #F0F4F8;line-height:1.4;">${r.suzuki}</div>
+    <div style="padding:11px 10px;font-size:11px;color:#888;border-left:1px solid #F0F4F8;line-height:1.4;">${r.xbrand}</div>
+  </div>`;
+});
+
+// ADVANTAGE CARDS
+const ADV=[
+  {icon:'⛽',title:'Pinaka-Matipid sa Gasolina',desc:'Ang Suzuki Hybrid models ay may integrated electric motor na tumutulong sa engine — mas kaunting gasolina, mas malayo ang mararating. Ideal para sa araw-araw na pagmamaneho sa Tarlac.',color:'#EAF3DE',accent:'#3B6D11'},
+  {icon:'🔧',title:'Pinaka-Mura ang Maintenance',desc:'Dahil globally trusted ang Suzuki, madali at mura ang parts kahit saan sa Pilipinas. Hindi ka mahihirapan maghanap ng mechanic na bihasa sa Suzuki.',color:'#E8F0FE',accent:'#1A5FD4'},
+  {icon:'💰',title:'Pinakamataas na Resale Value',desc:'Kapag ibinenta mo ang iyong Suzuki balang araw, mas mataas pa rin ang presyo niya kumpara sa ibang brand — dahil mataas ang tiwala ng publiko sa Suzuki.',color:'#FEF3E2',accent:'#92400E'},
+  {icon:'🛡️',title:'Mas Ligtas — Maraming Airbags',desc:'Ang mga Suzuki models tulad ng Fronx at XL7 ay may 6 na airbags. Sa X brand na katumbas ng presyo, basic safety features lang ang makukuha mo.',color:'#FEE8E8',accent:'#991B1B'},
+  {icon:'🌊',title:'Kaya ang Pilipinas Roads',desc:'Ang mataas na ground clearance ng Suzuki models ay espesyal na angkop sa mga daan sa Tarlac — flood man o rough road, kaya ni Suzuki.',color:'#EAF3DE',accent:'#065F46'},
+  {icon:'🏅',title:'Globally Proven — 100+ Years',desc:'Suzuki ay nagtayo ng sasakyan mula pa 1909. Ito ay isa sa pinaka-trusted na brand sa buong mundo. Hindi ito basta-basta — subok na sa oras.',color:'#E8F0FE',accent:'#1A5FD4'},
+];
+const adv=document.getElementById('adv-cards');
+ADV.forEach(a=>{
+  adv.innerHTML+=`<div style="background:${a.color};border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;border:1px solid ${a.color};">
+    <div style="font-size:28px;flex-shrink:0;">${a.icon}</div>
+    <div>
+      <div style="font-size:14px;font-weight:700;color:${a.accent};margin-bottom:5px;">${a.title}</div>
+      <div style="font-size:12px;color:#444;line-height:1.6;">${a.desc}</div>
+    </div>
+  </div>`;
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+</script>
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="tel:09929286893" class="float-btn float-call" title="Tawagan si Adrian">
+    <span style="font-size:22px;">📞</span>
+    <span class="float-label">Tawagan si Adrian</span>
+  </a>
+  <a href="https://m.me/SuzukiTarlacByAdrian" target="_blank" class="float-btn float-msg" title="Message sa Facebook">
+    <span style="font-size:22px;">💬</span>
+    <span class="float-label">Message sa FB</span>
+  </a>
+</div>
+
+</body>
+</html>
